@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+:root {
+  --terminal-bg: #0F1410;
+  --terminal-panel: #151C16;
+  --terminal-border: #2C3A2E;
+  --terminal-text: #D7E4D8;
+  --terminal-muted: #8FA592;
+  --terminal-accent: #6EE787;
+  --terminal-folder: #F2CC60;
+}
+
+@theme inline {
+  --color-terminal-bg: #0F1410;
+  --color-terminal-panel: #151C16;
+  --color-terminal-border: #2C3A2E;
+  --color-terminal-text: #D7E4D8;
+  --color-terminal-muted: #8FA592;
+  --color-terminal-accent: #6EE787;
+  --color-terminal-folder: #F2CC60;
+
+  --color-background: #0F1410;
+  --color-foreground: #D7E4D8;
+
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+html {
+  background-color: var(--terminal-bg);
+  color: var(--terminal-text);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--terminal-bg);
+  color: var(--terminal-text);
+  font-family: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  overflow-x: hidden;
+}
+
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* Circular profile image */
+.profile-image-container {
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--terminal-border);
+  background-color: var(--terminal-panel);
+}
+
+.profile-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Typing cursor matching original Hero */
+.cursor-typing::after {
+  content: '|';
+  margin-left: 2px;
+  animation: cursor-blink 1s infinite step-end;
+}
+
+@keyframes cursor-blink {
+  0%, 49% {
+    color: var(--terminal-accent);
+  }
+  50%, 100% {
+    color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cursor-typing::after {
+    animation: none;
+  }
+}
+
+/* Flat dark-green scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--terminal-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--terminal-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--terminal-muted);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--terminal-accent);
+  outline-offset: 2px;
+}
