@@ -54,7 +54,7 @@ export const PROFILE = {
   graduationYear: '2028',
   graduationDate: 'July 2028',
   cgpa: '8.8',
-  profileImagePath: '/images/vyshnavi-profile.jpg',
+  profileImagePath: '/images/vyshnavi-original.jpg',
   email: 'vyshuv474@gmail.com',
   phoneDisplay: '+91 99123 24198',
   phoneHref: 'tel:+919912324198',
